@@ -8,63 +8,75 @@ export default {
   theme: {
     extend: {
       colors: {
-        "secondary-container": "#4a4949",
-        "inverse-on-surface": "#303032",
-        "on-error-container": "#ffdad6",
-        "tertiary-fixed": "#e2e2e4",
-        "inverse-surface": "#e4e2e4",
-        "surface-container-highest": "#343536",
-        "on-surface-variant": "#c5c6cd",
-        "surface-dim": "#131315",
-        "secondary": "#c8c6c5",
-        "on-tertiary-container": "#808284",
-        "outline-variant": "#44474d",
-        "tertiary-fixed-dim": "#c6c6c8",
-        "on-primary-container": "#74829d",
-        "on-tertiary": "#2f3132",
-        "surface-bright": "#39393b",
-        "surface": "#131315",
-        "surface-container-low": "#1b1b1d",
-        "inverse-primary": "#515f78",
-        "on-primary-fixed": "#0d1c32",
-        "primary-container": "#0a192f",
-        "surface-variant": "#343536",
-        "surface-tint": "#b9c7e4",
-        "background": "#131315",
-        "on-error": "#690005",
-        "on-tertiary-fixed-variant": "#454749",
-        "surface-container": "#1f1f21",
-        "on-tertiary-fixed": "#1a1c1d",
-        "tertiary": "#c6c6c8",
-        "on-secondary-fixed": "#1c1b1b",
-        "on-secondary-container": "#bab8b7",
-        "on-primary-fixed-variant": "#39475f",
-        "on-secondary": "#313030",
-        "error-container": "#93000a",
-        "error": "#ffb4ab",
-        "on-background": "#e4e2e4",
-        "on-primary": "#233148",
-        "on-surface": "#e4e2e4",
-        "tertiary-container": "#17191b",
-        "primary-fixed-dim": "#b9c7e4",
-        "outline": "#8f9097",
-        "primary": "#b9c7e4",
-        "on-secondary-fixed-variant": "#474646",
-        "secondary-fixed-dim": "#c8c6c5",
-        "primary-fixed": "#d6e3ff",
-        "surface-container-high": "#2a2a2c",
-        "surface-container-lowest": "#0e0e10",
-        "secondary-fixed": "#e5e2e1"
+        // Deep Navy & White Palette with Charcoal text and Muted Bronze/Gold accents
+        "background": "#FFFFFF",               // Crisp White primary reading background
+        "surface": "#F5F7FA",                  // Clean light slate/navy neutral
+        "surface-container-lowest": "#FFFFFF", // Crisp elevated white for cards/panels
+        "surface-container-low": "#F8FAFC",    // Very light subtle container
+        "surface-container": "#F0F4F8",        // Balanced light slate container
+        "surface-container-high": "#E4E7EB",   // Defined light stone/slate
+        "surface-container-highest": "#D9E2EC",// Clean light border tone
+        "surface-dim": "#E4E7EB",
+        "surface-bright": "#FFFFFF",
+        "surface-variant": "#F0F4F8",
+        "surface-tint": "#102A43",
+        
+        // Charcoal & Deep Navy Contrast Text
+        "on-background": "#1F2933",            // Charcoal - primary body text
+        "on-surface": "#102A43",               // Deep Navy - headings & titles
+        "on-surface-variant": "#486581",       // Refined Slate/Charcoal for body paragraphs & subtitles
+        "text-charcoal": "#1F2933",            // Explicit Charcoal body text
+        
+        // Primary - Deep Navy (#102A43)
+        "primary": "#102A43",                  // Deep Navy brand color
+        "primary-container": "#102A43",        // Deep Navy for primary buttons & dark accents
+        "primary-hover": "#0A1C2E",            // Darker navy for button hover
+        "on-primary": "#FFFFFF",               // White text on Deep Navy
+        "on-primary-container": "#FFFFFF",     // White text on Deep Navy buttons
+        "primary-fixed": "#D9E2EC",
+        "primary-fixed-dim": "#BCCCDC",
+        "on-primary-fixed": "#102A43",
+        "on-primary-fixed-variant": "#243B53",
+        
+        // Accent - Muted Bronze / Gold (#B28A4A)
+        "accent": "#B28A4A",                   // Muted Bronze/Gold accent
+        "accent-gold": "#B28A4A",              // Explicit Bronze/Gold token
+        "accent-container": "#FBF7F0",         // Very soft gold wash for subtle badge backgrounds
+        "on-accent": "#FFFFFF",
+        "on-accent-container": "#7D5A1E",
+        
+        // Secondary - Refined Slate / Charcoal Tint
+        "secondary": "#627D98",                // Slate for metadata / secondary labels
+        "secondary-container": "#F0F4F8",
+        "on-secondary": "#FFFFFF",
+        "on-secondary-container": "#102A43",
+        
+        // Outlines & Borders
+        "outline": "#D9E2EC",                  // Definitive light crisp border
+        "outline-variant": "#E4E7EB",          // Subtle light divider
+        "outline-accent": "rgba(178, 138, 74, 0.35)", // Subtle bronze accent outline
+        
+        // Inverses (for dark navy sections)
+        "inverse-surface": "#102A43",
+        "inverse-on-surface": "#FFFFFF",
+        "inverse-primary": "#B28A4A",
+        
+        // Alerts
+        "error": "#BA2525",
+        "error-container": "#FFE3E3",
+        "on-error": "#FFFFFF",
+        "on-error-container": "#610404",
       },
       borderRadius: {
-        "DEFAULT": "0.125rem",
-        "lg": "0.25rem",
-        "xl": "0.5rem",
-        "full": "0.75rem"
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "full": "9999px"
       },
       spacing: {
         "margin-mobile": "20px",
-        "section-gap": "120px",
+        "section-gap": "96px",
         "stack-lg": "32px",
         "stack-sm": "8px",
         "gutter": "24px",
@@ -85,10 +97,17 @@ export default {
         "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
         "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }],
         "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
-        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "600" }],
-        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
-        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+        "headline-lg": ["46px", { "lineHeight": "54px", "fontWeight": "600" }],
+        "headline-md": ["30px", { "lineHeight": "38px", "fontWeight": "600" }],
+        "display-lg": ["60px", { "lineHeight": "68px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
         "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+      },
+      boxShadow: {
+        "warm-xs": "0 1px 2px rgba(16, 42, 67, 0.04)",
+        "warm-sm": "0 2px 6px rgba(16, 42, 67, 0.06)",
+        "warm-md": "0 6px 16px -2px rgba(16, 42, 67, 0.08)",
+        "warm-lg": "0 12px 28px -4px rgba(16, 42, 67, 0.10)",
+        "warm-xl": "0 20px 36px -6px rgba(16, 42, 67, 0.12)",
       }
     },
   },

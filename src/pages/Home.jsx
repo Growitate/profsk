@@ -2,204 +2,342 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 export default function Home() {
+  const specializations = [
+    {
+      title: 'International Trade, WTO & Trade Policy',
+      description: 'Research on tariffs, market access, multilateral trade, WTO issues, trade competitiveness and changing international trade-policy regimes.',
+      icon: 'public',
+      link: '/research?category=WTO%20Issues%20%26%20FTAs'
+    },
+    {
+      title: 'FTAs & Regional Economic Integration',
+      description: 'Analysis of bilateral and regional trade agreements, regional trading arrangements, economic integration and India’s trade relations with major partner economies.',
+      icon: 'hub',
+      link: '/research?category=International%20Trade%20%26%20Regional%20Integration'
+    },
+    {
+      title: 'Global South & South-South Cooperation',
+      description: 'Research on trade, investment and economic cooperation among emerging and developing economies and the changing role of the Global South.',
+      icon: 'handshake',
+      link: '/talks-media?category=Global%20South%20%26%20Development%20Cooperation'
+    },
+    {
+      title: 'Industrial Policy & Global Value Chains',
+      description: 'Work on manufacturing, technology-intensive trade, competitiveness, production networks, industrial development and structural transformation.',
+      icon: 'factory',
+      link: '/research?category=Global%20Value%20Chains%20%26%20Industrial%20Policy'
+    },
+    {
+      title: 'Agriculture, Food & Fisheries',
+      description: 'Research covering agricultural trade, food systems, regional value chains, fisheries and their wider relationship with trade and development.',
+      icon: 'agriculture',
+      link: '/research?category=International%20Trade%20%26%20Regional%20Integration'
+    },
+    {
+      title: 'Maritime Economy & Blue Economy',
+      description: 'Analysis of maritime commerce, fisheries, ocean-based development, Indian Ocean cooperation and sustainable Blue Economy frameworks.',
+      icon: 'water',
+      link: '/research?category=Maritime%20%26%20Blue%20Economy'
+    }
+  ];
+
+  const recentPublications = [
+    {
+      title: 'Trade and Investment Convergences in Global North and Global South: Implications for WTO MC14',
+      outlet: 'RIS Discussion Paper No. 323',
+      year: '2026',
+      link: '/research?category=WTO%20Issues%20%26%20FTAs'
+    },
+    {
+      title: 'Recalibrating Global South–Global North Engagement in WTO for Global Recovery',
+      outlet: 'RIS Policy Brief No. 142',
+      year: '2026',
+      link: '/research?category=WTO%20Issues%20%26%20FTAs'
+    },
+    {
+      title: 'New Frontier of Trade Opening Through India–Oman Bilateral CEPA',
+      outlet: 'RIS',
+      year: '2026',
+      link: '/research?category=WTO%20Issues%20%26%20FTAs'
+    },
+    {
+      title: 'Trump’s Return: Trade Implications for India and the Global Economy',
+      outlet: 'India Foundation Journal',
+      year: '2025',
+      link: '/research?category=WTO%20Issues%20%26%20FTAs'
+    },
+    {
+      title: 'Exploring Trade, GVCs, and Technology Goods in India’s FTAs',
+      outlet: 'Economic & Political Weekly',
+      year: '2024',
+      link: '/research?category=Global%20Value%20Chains%20%26%20Industrial%20Policy'
+    },
+    {
+      title: 'Prospects of the Blue Economy in India: Emerging Policy Challenges and the Way Forward',
+      outlet: 'Current Science',
+      year: '2024',
+      link: '/research?category=Maritime%20%26%20Blue%20Economy'
+    }
+  ];
+
+  const selectedTalks = [
+    {
+      title: 'BIMSTEC Pathways to a Sustainable Blue Economy Policy Framework',
+      event: '4th Bay of Bengal Economic Dialogue',
+      year: '2026'
+    },
+    {
+      title: 'The Changing Global Landscape of Trade and Investment',
+      event: 'World Development Cooperation Report Inception Seminar',
+      year: '2026'
+    },
+    {
+      title: 'The New Tariff Regime with Trump 2.0: Policy Options for India',
+      event: 'Jamia Millia Islamia University',
+      year: '2025'
+    },
+    {
+      title: 'The Rise of the Global South: New Horizons in Trade Cooperation',
+      event: 'RIS',
+      year: '2025'
+    },
+    {
+      title: 'Navigating India’s FTA Strategy: Charting the Future',
+      event: 'Indian Economic Association',
+      year: '2024'
+    }
+  ];
+
   return (
-    <div className="flex-grow pt-20">
+    <div className="flex-grow pt-24 bg-white">
       {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex items-center px-margin-mobile md:px-margin-desktop py-20 overflow-hidden border-b border-outline-variant/20">
-        {/* Background Overlay */}
-        <div 
-          className="absolute inset-0 opacity-15 pointer-events-none bg-cover bg-center"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920&auto=format&fit=crop')`
-          }}
-        />
+      <section className="relative min-h-[75vh] flex items-center px-margin-mobile md:px-margin-desktop pt-12 pb-20 overflow-hidden border-b border-outline-variant bg-warm-hero">
+        <div className="absolute top-1/4 right-10 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-[#F0F4F8] blur-2xl pointer-events-none"></div>
+
         <div className="max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter relative z-10">
-          <div className="md:col-span-10 lg:col-span-8">
-            <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest block mb-4">
-              Nalanda University • Evenautic Consulting
-            </span>
-            <h1 className="font-display-lg text-4xl md:text-display-lg text-on-surface mb-stack-lg leading-tight">
+          <div className="md:col-span-11 lg:col-span-9">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4F8] border border-[#D9E2EC] text-xs font-label-sm text-[#102A43] font-semibold mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#B28A4A] inline-block"></span>
+              <span>Professor, Nalanda University | Honorary Chairman &amp; Strategic Advisor, Evenautic Consulting</span>
+            </div>
+
+            <h1 className="font-display-lg text-4xl sm:text-5xl md:text-display-lg text-[#102A43] mb-stack-lg leading-tight font-bold">
               Professor S. K. Mohanty <br />
-              <span className="text-primary opacity-90 font-headline-lg text-2xl md:text-headline-lg block mt-2">
+              <span className="text-[#102A43] font-headline-lg text-2xl sm:text-3xl md:text-headline-lg block mt-3 font-medium opacity-90">
                 International Trade Economist &amp; Policy Scholar
               </span>
             </h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-3xl leading-relaxed">
-              Professor at Nalanda University and Honorary Chairman &amp; Strategic Advisor at Evenautic Consulting, with several decades of research and policy engagement across international trade, WTO frameworks, and the Blue Economy.
-            </p>
-            <div className="flex flex-wrap gap-4 items-center">
+
+            <div className="space-y-4 mb-stack-lg max-w-3xl">
+              <p className="font-body-lg text-body-lg text-[#1F2933] leading-relaxed">
+                Professor S. K. Mohanty is an international trade economist and policy scholar with several decades of experience in academic research, teaching and policy analysis. His work spans international trade, WTO and trade policy, free trade agreements, regional economic integration, trade and investment, Global South cooperation, industrial policy, global value chains, agriculture, manufacturing, fisheries, maritime economy and the Blue Economy.
+              </p>
+              <p className="font-body-lg text-body-lg text-[#1F2933] leading-relaxed">
+                His research has examined the changing structure of international trade and production, regional and bilateral economic cooperation, trade policy reforms, emerging economies and the implications of global economic change for developing countries.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-4 items-center pt-2">
               <Link
                 to="/research"
-                className="inline-flex items-center gap-2 bg-[#F5F5F7] text-primary-container px-8 py-4 rounded font-label-sm text-label-sm hover:bg-white transition-all uppercase tracking-wider font-semibold shadow-lg hover:shadow-primary/10"
+                className="inline-flex items-center gap-2 bg-[#102A43] text-white px-8 py-4 rounded font-label-sm text-label-sm hover:bg-[#0A1C2E] transition-all uppercase tracking-wider font-semibold shadow-warm-md hover:shadow-warm-lg"
               >
-                Explore Research &amp; Publications
+                <span>Explore Research &amp; Publications</span>
                 <span className="material-symbols-outlined text-lg">arrow_forward</span>
               </Link>
               <Link
-                to="/about"
-                className="inline-flex items-center gap-2 border border-outline-variant text-on-surface px-8 py-4 rounded font-label-sm text-label-sm hover:bg-white/5 transition-all uppercase tracking-wider font-semibold"
+                to="/talks-media"
+                className="inline-flex items-center gap-2 border-2 border-[#102A43] bg-white text-[#102A43] px-8 py-4 rounded font-label-sm text-label-sm hover:bg-[#F0F4F8] transition-all uppercase tracking-wider font-semibold shadow-warm-xs"
               >
-                View Biography
+                <span>View Talks &amp; Media</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Specializations Bento Grid */}
-      <section className="px-margin-mobile md:px-margin-desktop py-section-gap bg-surface-container-low/50">
+      {/* Core Specializations */}
+      <section className="px-margin-mobile md:px-margin-desktop py-section-gap bg-[#F8FAFC] border-b border-outline-variant">
         <div className="max-w-container-max mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-stack-lg items-end">
-            <div className="md:col-span-4">
-              <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest block mb-2">Core Focus</span>
-              <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
-                Core Specializations
+          <div className="mb-stack-lg border-b border-outline-variant pb-4">
+            <span className="font-label-sm text-xs text-[#B28A4A] uppercase tracking-widest block mb-1 font-bold">
+              Research Domains
+            </span>
+            <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-[#102A43] font-bold">
+              Core Specializations
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            {specializations.map((spec, index) => (
+              <Link
+                key={index}
+                to={spec.link}
+                className="glass-card p-6 md:p-7 rounded-xl flex flex-col justify-between group hover:border-[#102A43]/50 transition-all shadow-warm-xs hover:shadow-warm-md cursor-pointer"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-lg bg-[#F0F4F8] text-[#102A43] flex items-center justify-center mb-stack-md group-hover:bg-[#102A43] group-hover:text-white transition-colors duration-300">
+                    <span className="material-symbols-outlined text-2xl">{spec.icon}</span>
+                  </div>
+                  <h3 className="font-headline-md text-xl text-[#102A43] mb-stack-sm font-bold leading-snug group-hover:text-[#102A43] transition-colors">
+                    {spec.title}
+                  </h3>
+                  <p className="font-body-md text-sm text-[#1F2933] leading-relaxed mb-4">
+                    {spec.description}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-outline-variant flex items-center gap-1.5 text-xs font-label-sm text-[#102A43] font-bold group-hover:text-[#B28A4A] transition-colors">
+                  <span>Explore Publications</span>
+                  <span className="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Selected Recent Publications */}
+      <section className="px-margin-mobile md:px-margin-desktop py-section-gap border-b border-outline-variant bg-white">
+        <div className="max-w-container-max mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 border-b border-outline-variant pb-4 gap-4">
+            <div>
+              <span className="font-label-sm text-xs text-[#B28A4A] uppercase tracking-widest font-bold block mb-1">
+                Recent Corpus
+              </span>
+              <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-[#102A43] font-bold">
+                Selected Recent Publications
               </h2>
             </div>
-            <div className="md:col-span-8">
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-                Combining quantitative trade modeling with strategic policy advisories to address critical global economic challenges.
-              </p>
-            </div>
+            <Link
+              to="/research"
+              className="inline-flex items-center gap-1 text-[#102A43] font-label-sm text-xs uppercase tracking-wider font-bold hover:text-[#B28A4A] transition-colors shrink-0"
+            >
+              <span>View Research &amp; Publications</span>
+              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-            {/* Card 1 */}
-            <div className="glass-panel p-stack-lg rounded-lg transition-all duration-300 hover:border-primary/50 flex flex-col justify-between">
-              <div>
-                <span className="material-symbols-outlined text-primary mb-stack-md text-4xl">public</span>
-                <h3 className="font-headline-md text-xl md:text-headline-md text-on-surface mb-stack-sm font-semibold">
-                  International Trade
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                  Extensive analysis of global trade dynamics, policy frameworks, and economic impact across emerging markets.
-                </p>
-              </div>
-              <Link to="/research" className="inline-flex items-center text-primary font-label-sm text-label-sm mt-6 hover:underline gap-1">
-                Read Papers <span className="material-symbols-outlined text-sm">chevron_right</span>
-              </Link>
-            </div>
-
-            {/* Card 2 */}
-            <div className="glass-panel p-stack-lg rounded-lg transition-all duration-300 hover:border-primary/50 flex flex-col justify-between">
-              <div>
-                <span className="material-symbols-outlined text-primary mb-stack-md text-4xl">water</span>
-                <h3 className="font-headline-md text-xl md:text-headline-md text-on-surface mb-stack-sm font-semibold">
-                  Blue Economy
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                  Pioneering research on sustainable ocean resource utilization and coastal economic development strategies.
-                </p>
-              </div>
-              <Link to="/research" className="inline-flex items-center text-primary font-label-sm text-label-sm mt-6 hover:underline gap-1">
-                Read Papers <span className="material-symbols-outlined text-sm">chevron_right</span>
-              </Link>
-            </div>
-
-            {/* Card 3 */}
-            <div className="glass-panel p-stack-lg rounded-lg transition-all duration-300 hover:border-primary/50 flex flex-col justify-between">
-              <div>
-                <span className="material-symbols-outlined text-primary mb-stack-md text-4xl">handshake</span>
-                <h3 className="font-headline-md text-xl md:text-headline-md text-on-surface mb-stack-sm font-semibold">
-                  Global South
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                  Advancing cooperation paradigms and strategic economic alliances among developing nations.
-                </p>
-              </div>
-              <Link to="/talks-media" className="inline-flex items-center text-primary font-label-sm text-label-sm mt-6 hover:underline gap-1">
-                View Policy Impact <span className="material-symbols-outlined text-sm">chevron_right</span>
-              </Link>
-            </div>
-
-            {/* Card 4 */}
-            <div className="glass-panel p-stack-lg rounded-lg transition-all duration-300 hover:border-primary/50 flex flex-col justify-between">
-              <div>
-                <span className="material-symbols-outlined text-primary mb-stack-md text-4xl">factory</span>
-                <h3 className="font-headline-md text-xl md:text-headline-md text-on-surface mb-stack-sm font-semibold">
-                  Industrial Policy
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                  Advising on robust industrial frameworks that stimulate domestic growth and global competitiveness.
-                </p>
-              </div>
-              <Link to="/talks-media" className="inline-flex items-center text-primary font-label-sm text-label-sm mt-6 hover:underline gap-1">
-                View Engagements <span className="material-symbols-outlined text-sm">chevron_right</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Decades of Impact Section */}
-      <section className="px-margin-mobile md:px-margin-desktop py-section-gap">
-        <div className="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
-          <div className="md:col-span-5">
-            <div className="aspect-[4/5] rounded-lg bg-surface-container-highest relative overflow-hidden glass-panel group">
-              <img
-                className="w-full h-full object-cover mix-blend-luminosity opacity-85 group-hover:scale-105 transition-transform duration-700"
-                alt="Institutional architecture depicting strategic strength and academic leadership"
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"></div>
-              <div className="absolute bottom-6 left-6 right-6">
-                <span className="font-label-sm text-label-sm text-primary uppercase">Institutional Advisory</span>
-                <p className="font-headline-md text-lg text-white font-semibold mt-1">Bridging Theory & Governance</p>
-              </div>
-            </div>
-          </div>
-          <div className="md:col-span-1 hidden md:block"></div>
-          <div className="md:col-span-6">
-            <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest block mb-3">Career Vision</span>
-            <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-stack-lg leading-tight">
-              Decades of Impact at the Intersection of Research &amp; Policy
-            </h2>
-            <div className="space-y-stack-md font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-              <p>
-                Professor Mohanty’s career is defined by the rigorous pursuit of economic truth applied directly to global policy frameworks. His work bridges the gap between academic theory and actionable governance.
-              </p>
-              <p>
-                Having advised major governmental bodies and international organizations, his insights have been instrumental in shaping trade negotiations, particularly within the context of the WTO and emerging economic blocs.
-              </p>
-              <p>
-                His unique proposition lies in translating complex econometric data into strategic narratives that empower nations, particularly in the Global South, to navigate complex international trade landscapes.
-              </p>
-            </div>
-            <div className="mt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+            {recentPublications.map((pub, idx) => (
               <Link
-                to="/about"
-                className="inline-flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase tracking-wider hover:underline font-semibold"
+                key={idx}
+                to={pub.link}
+                className="bg-white p-6 rounded-xl border border-outline-variant hover:border-[#102A43]/40 transition-all flex flex-col justify-between shadow-warm-xs hover:shadow-warm-sm group cursor-pointer"
               >
-                Read Full Biography &amp; Academic Timeline
-                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="font-label-sm text-xs text-[#102A43] font-bold bg-[#F0F4F8] border border-[#D9E2EC] px-2.5 py-0.5 rounded">
+                      {pub.year}
+                    </span>
+                    <span className="font-body-md text-xs text-[#486581] font-medium">
+                      {pub.outlet}
+                    </span>
+                  </div>
+                  <h3 className="font-headline-md text-lg text-[#102A43] font-bold leading-snug group-hover:text-[#102A43] transition-colors mb-3">
+                    {pub.title}
+                  </h3>
+                </div>
+                <div className="pt-3 border-t border-outline-variant flex items-center gap-1 text-xs font-label-sm text-[#102A43] font-bold group-hover:text-[#B28A4A] transition-colors">
+                  <span>View in Research Archive</span>
+                  <span className="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                </div>
               </Link>
-            </div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center sm:hidden">
+            <Link
+              to="/research"
+              className="inline-flex items-center gap-2 bg-[#102A43] text-white px-6 py-3 rounded font-label-sm text-xs uppercase font-semibold hover:bg-[#0A1C2E]"
+            >
+              <span>View Research &amp; Publications</span>
+              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Consultation Banner */}
-      <section className="px-margin-mobile md:px-margin-desktop py-stack-lg border-y border-outline-variant bg-surface-container-lowest">
-        <div className="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-md">
-          <div className="flex items-center gap-stack-md">
-            <span className="material-symbols-outlined text-primary text-4xl">forum</span>
+      {/* Selected Talks & Academic Engagements */}
+      <section className="px-margin-mobile md:px-margin-desktop py-section-gap bg-[#F8FAFC] border-b border-outline-variant">
+        <div className="max-w-container-max mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 border-b border-outline-variant pb-4 gap-4">
             <div>
-              <h3 className="font-headline-md text-2xl text-on-surface font-semibold">Available for Strategic Consultation</h3>
-              <p className="font-body-md text-on-surface-variant text-sm mt-1">Advising governments, institutions, and multilateral organizations.</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-stack-md">
-            <div className="flex flex-col text-right hidden sm:block">
-              <span className="font-label-sm text-xs text-on-surface-variant uppercase tracking-widest">Direct Contact</span>
-              <a href="tel:9650562574" className="font-body-lg text-body-lg text-primary font-semibold hover:underline">
-                9650562574
-              </a>
+              <span className="font-label-sm text-xs text-[#B28A4A] uppercase tracking-widest font-bold block mb-1">
+                Conferences &amp; Dialogues
+              </span>
+              <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-[#102A43] font-bold">
+                Selected Talks &amp; Academic Engagements
+              </h2>
             </div>
             <Link
-              to="/contact"
-              className="bg-[#F5F5F7] text-primary-container px-6 py-3 rounded font-label-sm text-label-sm hover:bg-white transition-all uppercase font-semibold tracking-wider"
+              to="/talks-media"
+              className="inline-flex items-center gap-1 text-[#102A43] font-label-sm text-xs uppercase tracking-wider font-bold hover:text-[#B28A4A] transition-colors shrink-0"
             >
-              Get in Touch
+              <span>View Talks &amp; Media</span>
+              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            </Link>
+          </div>
+
+          <div className="space-y-4">
+            {selectedTalks.map((talk, index) => (
+              <div
+                key={index}
+                className="bg-white p-5 md:p-6 rounded-xl border border-outline-variant hover:border-[#102A43]/40 transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-warm-xs hover:shadow-warm-sm group"
+              >
+                <div>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="font-label-sm text-xs text-[#102A43] font-bold bg-[#F0F4F8] border border-[#D9E2EC] px-2.5 py-0.5 rounded">
+                      {talk.year}
+                    </span>
+                    <span className="font-body-md text-xs text-[#486581] font-medium">
+                      {talk.event}
+                    </span>
+                  </div>
+                  <h3 className="font-headline-md text-base md:text-lg text-[#102A43] font-bold leading-snug group-hover:text-[#102A43] transition-colors">
+                    {talk.title}
+                  </h3>
+                </div>
+                <Link
+                  to="/talks-media"
+                  className="inline-flex items-center gap-1 text-xs font-label-sm text-[#102A43] font-bold hover:text-[#B28A4A] transition-colors shrink-0"
+                >
+                  <span>Details</span> &rarr;
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center sm:hidden">
+            <Link
+              to="/talks-media"
+              className="inline-flex items-center gap-2 bg-[#102A43] text-white px-6 py-3 rounded font-label-sm text-xs uppercase font-semibold hover:bg-[#0A1C2E]"
+            >
+              <span>View Talks &amp; Media</span>
+              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Academic Correspondence Banner */}
+      <section className="px-margin-mobile md:px-margin-desktop py-12 bg-white">
+        <div className="max-w-container-max mx-auto bg-[#102A43] text-white rounded-2xl p-8 md:p-12 border border-[#1F3D5E] shadow-warm-md flex flex-col md:flex-row justify-between items-center gap-stack-md">
+          <div className="flex items-center gap-stack-md">
+            <div className="w-14 h-14 rounded-xl bg-white/10 text-[#B28A4A] flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-3xl">mail</span>
+            </div>
+            <div>
+              <h3 className="font-headline-md text-2xl text-white font-bold">Academic &amp; Policy Correspondence</h3>
+              <p className="font-body-md text-[#D9E2EC] text-sm mt-1">For institutional research dialogues, keynote invitations, media queries, and scholarly collaboration.</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-stack-md shrink-0">
+            <Link
+              to="/contact"
+              className="bg-white text-[#102A43] px-7 py-3.5 rounded font-label-sm text-label-sm hover:bg-[#F0F4F8] transition-all uppercase font-bold tracking-wider shadow-warm-sm hover:shadow-warm-md"
+            >
+              Contact Professor Mohanty
             </Link>
           </div>
         </div>
